@@ -1,16 +1,12 @@
-> Esta copia es la versión de cuerpo completo: ver FLOTANDO.md. Lo que sigue describe el busto.
+# Deriva · David flotando
 
-# Deriva · David
+David en mármol, de cuerpo completo, flotando en un bucle continuo mientras la cabeza y la mirada siguen al puntero. Hecho con Three.js WebGPU, JavaScript y Vite.
 
-> Copia de trabajo. Los cambios están en [AUDITORIA.md](AUDITORIA.md). Las secciones Escultura y Mirada, DIAGNOSTICO.md e INTEGRACION.md describen la versión anterior.
+![David flotando, de cuerpo completo](checks/flotando/loop-0.png)
 
-Estudio local de mirada con Vite, JavaScript y Three.js WebGPU. El modelo se sirve desde el propio proyecto. La cámara está fija y las luces separan la silueta del fondo.
-
-[Antes y después](checks/share/index.html) · [Tres cuartos](checks/share/03-tres-cuartos.png) · [Diagnóstico](DIAGNOSTICO.md) · [Contrato de integración](INTEGRACION.md)
-
-La carpeta checks/share y el archivo checks/Deriva-comparativa.zip incluyen las tres capturas y un comparador HTML que funciona sin conexión. La copia original está en baseline/original.tgz.
-
-![David en reposo](checks/david.png)
+| Mira a la izquierda | Mira a la derecha |
+| --- | --- |
+| ![David mirando a la izquierda](checks/flotando/left.png) | ![David mirando a la derecha](checks/flotando/right.png) |
 
 ## Abrir
 
@@ -23,33 +19,59 @@ npm ci
 npm run dev
 ```
 
-Abre `http://127.0.0.1:5193/` en Chrome. Mueve el mouse desde el centro hacia cada borde. Al salir de la ventana vuelve al centro. La vista de diagnóstico (`?debug`) indica el backend y permite alternar «Solo ojos». En táctil y con `prefers-reduced-motion: reduce` la figura queda en reposo.
+Abre `http://127.0.0.1:5193/` y mueve el mouse. Al salir de la ventana, David vuelve a mirar al frente.
+
+| Parámetro | Efecto |
+| --- | --- |
+| `?busto` | Encuadra la cabeza |
+| `?beauty` | Gira la cámara a tres cuartos |
+| `?debug` | Muestra el backend y el botón «Solo ojos» |
+
+En táctil flota sin seguir al dedo. Con `prefers-reduced-motion: reduce` se detienen el bucle y el seguimiento.
+
+## Cómo funciona
+
+- **Modelo.** `public/david.glb` tiene 6 mallas, 465 115 triángulos, 34 huesos y un clip de 10 s. Pesa 3,7 MB con Meshopt.
+- **Flotación.** `src/float.js` reproduce el clip. La pose flotante es la pose de enlace del rig.
+- **Mirada.** `src/gaze.js` suma el giro sobre la pose animada: pecho 9 %, cuello 23 % y cabeza 46 %. Los ojos cubren el resto, hasta 21°.
+- **Mármol.** `src/stone.js` genera las vetas sin texturas y añade una brisa leve en el paño.
+- **Ambiente.** `src/air.js` dibuja el polvo y una sombra en el suelo que cambia con la altura. `src/light.js` contiene las luces.
+
+Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 
 ## Comprobar
 
 | Comando | Resultado |
 | --- | --- |
-| `npm run build` | Valida GLB con GLTFLoader y genera dist. |
-| `npm run check` | Requiere el servidor de `npm run dev` en 5193. Prueba Chrome en modo headless y guarda capturas y [mediciones](checks/report.json). |
-| `npm run check:dist` | Tras el build, abre temporalmente la versión compilada en 127.0.0.1:4193 y la cierra. Guarda [mediciones](checks/preview/report.json) y capturas en checks/preview. |
-| `npm run export` | Regenera public/david.glb en Blender headless y comprueba sus pesos, jerarquía y posiciones. |
+| `npm run build` | Valida el modelo, el bucle y la unión del cuello, y genera `dist` |
+| `npm run check` | Con `npm run dev` abierto, prueba la escena en Chrome y guarda capturas y [mediciones](checks/flotando/report.json) |
+| `npm run check:dist` | Prueba la versión compilada en el puerto 4193 y guarda sus [mediciones](checks/flotando/preview/report.json) |
+| `node scripts/gpu.mjs` | Mide el tiempo de cuadro |
 
-El navegador de prueba es Google Chrome. La variable CHROME permite seleccionar otro ejecutable. La prueba exige WebGPU y comprueba el dispositivo de renderer.backend después de inicializar Three. Si el navegador cambia a WebGL 2, la vista de diagnóstico lo indica y la prueba de WebGPU falla.
+Las pruebas buscan Google Chrome en su ubicación habitual de macOS. Usa la variable `CHROME` para indicar otro ejecutable.
 
-## Escultura
+## Regenerar el modelo
 
-Se evaluó el fotograma 1 de `David_Rig_04.blend` (no incluido en el repositorio). El script usa Blender 5.3 sin interfaz ni guardado del archivo fuente. Las variables BLENDER y SOURCE permiten especificar otras rutas. Se consultaron los ejes y las restricciones de copia de rotación del fotograma 180 de `David_Mirada_y_Locomocion.blend` como referencia.
+Solo hace falta para cambiar la escultura o la animación. Requiere Blender 5.3 y el archivo fuente `David_Rig_04.blend`, que no está en el repositorio.
 
-Se conservan los ajustes activos de forma y la transformación de cada pieza. El torso se recorta por debajo de 1,22 m, fuera del encuadre, sin tapa inferior. Se protege el solapamiento del cuello y se conservan los ojos completos. La cabeza tiene todo su peso en Head y cada ojo a su hueso. El pelo mantiene su parentesco rígido con Head. Las cinco piezas suman 243 921 triángulos, 14 huesos y cero clips. Meshoptimizer de Blender y el decodificador incluido en Three reducen la descarga del GLB a 3 634 336 bytes con precisión de 22 bits.
+```sh
+export BLENDER=/ruta/a/blender
+export RIG_DIR=/carpeta/con/el/blend
+bash scripts/sculpt.sh && npm run export
+```
 
-El mármol usa ruido 3D en las posiciones anteriores al skinning, variación de rugosidad y oclusión horneada por vértice. La pupila conserva la cavidad tallada y se oscurece localmente. El sombreado y la respuesta del rig son interpretaciones web.
+`sculpt.sh` lee el original sin modificarlo y escribe `_claude_David_Rig_05.blend` en la misma carpeta. También puedes definir estas variables en `scripts/paths.local`, que git ignora.
 
-## Mirada y medición
+## Límites
 
-Los ejes de cámara se expresan en el espacio local neutro de cada hueso. En cada actualización se compone el giro sobre el cuaternión base. El amortiguamiento exponencial usa el tiempo transcurrido. Los límites locales horizontales y verticales son 14° y 8° en ojos, 4,6° y 2,6° en cabeza y 2,4° y 1,5° en cuello. Se detiene el dibujo al estabilizarse la pose.
+- Sin probar en Safari ni en teléfonos físicos. El modo táctil solo se comprobó emulado en Chrome.
+- Con el puntero en el borde inferior, los ojos se quedan hasta unos 10° cortos por el tope de giro.
 
-El protocolo usa un área de 1280 × 900. Comprueba avance relativo, ambas miradas y direcciones de cabeza y cuello, retorno al centro, giro aislado de ojos, movimiento reducido y un toque emulado en 390 × 844. El atributo returnDifference del informe mide la diferencia RGB absoluta media entre centro y retorno en la escala 0–255.
+## Historial
 
-[Centro](checks/center.png) · [Izquierda](checks/left.png) · [Derecha](checks/right.png) · [Arriba](checks/up.png) · [Abajo](checks/down.png) · [Retorno](checks/return.png) · [Táctil emulado](checks/touch.png)
+El proyecto empezó como un busto. Estos documentos describen esa etapa, no la versión actual:
 
-Se comprobó Chrome 159.0.8154.59 con WebGPU sobre Apple metal-3, sin adaptador de respaldo. El navegador no expuso el modelo exacto del chip. La emulación táctil comprueba el comportamiento de entrada y encuadre. El rendimiento en un teléfono físico y Safari sigue sin medir. Vite avisa del tamaño del módulo principal de Three y la escena, unos 925 kB minificados y 251 kB con gzip.
+- [AUDITORIA.md](AUDITORIA.md): errores corregidos y cambios de escultura.
+- [DIAGNOSTICO.md](DIAGNOSTICO.md): origen de las zonas negras.
+- [INTEGRACION.md](INTEGRACION.md): acuerdos para pasar del busto al cuerpo completo.
+- `baseline/`: código, modelo y capturas originales.

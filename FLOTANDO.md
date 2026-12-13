@@ -1,6 +1,6 @@
 # David flotando · cuerpo completo
 
-`npm run dev` → http://127.0.0.1:5193 (el backup usa 5183; pueden correr a la vez).
+`npm run dev` → `http://127.0.0.1:5193`.
 `?debug` muestra el panel, `?busto` encuadra la cabeza, `?beauty` gira la cámara.
 
 ## Cómo funciona

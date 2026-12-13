@@ -49,7 +49,7 @@ node scripts/isolate.mjs
 node scripts/isolate.mjs --precision
 node scripts/isolate.mjs --after
 node scripts/topology.mjs
-/Volumes/Workspace/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -noaudio -t 4 --disable-autoexec --python-exit-code 1 -P scripts/topology.py -- checks/final/topology.json
+blender -b --factory-startup -noaudio -t 4 --disable-autoexec --python-exit-code 1 -P scripts/topology.py -- checks/final/topology.json
 ```
 
 El primer ensayo usa la copia de baseline, el segundo cambia únicamente su GLB en memoria y el tercero usa el proyecto vigente. Para estudiar la versión antigua usa como argumento de topology.mjs baseline/public/david.glb y escribe el informe en checks/isolation/topology.json. Los datos están en [original](checks/isolation/metrics.json), [precisión](checks/precision/metrics.json) y [final](checks/final/metrics.json).

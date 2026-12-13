@@ -3,6 +3,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p .cache; export TMPDIR="$PWD/.cache"
-B=${BLENDER:-/Volumes/Workspace/Applications/Blender.app/Contents/MacOS/Blender}
-D=/Volumes/Workspace/Blender/Human/Night_Pilot_2026-12-11
+# Optional, untracked: machine paths (BLENDER, RIG_DIR).
+if [ -f scripts/paths.local ]; then . scripts/paths.local; fi
+B=${BLENDER:-blender}
+D=${RIG_DIR:-.}
 "$B" -b --factory-startup -noaudio --disable-autoexec "${SOURCE:-$D/David_Rig_04.blend}" --python-exit-code 1 -P scripts/sculpt/build.py -- "${SCULPT:-$D/_claude_David_Rig_05.blend}" "$@"

@@ -15,7 +15,7 @@ Comparativa: `checks/claude/comparativa.png`. Capturas sueltas en `checks/claude
 
 ## Blender
 
-Archivo: `/Volumes/Workspace/Blender/Human/Night_Pilot_2026-12-11/_claude_David_Rig_04.blend`. El original no se modificó.
+Archivo: `_claude_David_Rig_04.blend` (no incluido en el repositorio). El original no se modificó.
 
 - Cabeza y cuerpo: shape key `Claude_Anatomy`. Bájalo a 0 para volver a la escultura anterior.
 - Pelo: malla nueva en `Frost_Hair_Carved`. El anterior queda oculto como `Hair_R05_previous`.
