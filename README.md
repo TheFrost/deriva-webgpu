@@ -6,7 +6,7 @@
 
 Estudio local de mirada con Vite, JavaScript y Three.js WebGPU. El modelo se sirve desde el propio proyecto. La cámara está fija y las luces separan la silueta del fondo.
 
-[Antes y después](http://127.0.0.1:5183/checks/share/index.html) · [Tres cuartos](http://127.0.0.1:5183/?beauty) · [Diagnóstico](DIAGNOSTICO.md) · [Contrato de integración](INTEGRACION.md)
+[Antes y después](checks/share/index.html) · [Tres cuartos](checks/share/03-tres-cuartos.png) · [Diagnóstico](DIAGNOSTICO.md) · [Contrato de integración](INTEGRACION.md)
 
 La carpeta checks/share y el archivo checks/Deriva-comparativa.zip incluyen las tres capturas y un comparador HTML que funciona sin conexión. La copia original está en baseline/original.tgz.
 
@@ -14,29 +14,31 @@ La carpeta checks/share y el archivo checks/Deriva-comparativa.zip incluyen las 
 
 ## Abrir
 
-En la Mac ya están instaladas las dependencias locales. En una copia nueva con Node 24 se puede usar `npm ci`.
+Requiere Node 24 y Chrome con WebGPU.
 
 ```sh
-cd /Volumes/Workspace/Lab/_claude_deriva-webgpu
+git clone https://github.com/TheFrost/deriva-webgpu.git
+cd deriva-webgpu
+npm ci
 npm run dev
 ```
 
-Abre [la escena](http://127.0.0.1:5183/) en Chrome. Mueve el mouse desde el centro hacia cada borde. Al salir de la ventana vuelve al centro. [La vista de diagnóstico](http://127.0.0.1:5183/?debug) indica el backend y permite alternar «Solo ojos». En táctil y con `prefers-reduced-motion: reduce` la figura queda en reposo.
+Abre `http://127.0.0.1:5193/` en Chrome. Mueve el mouse desde el centro hacia cada borde. Al salir de la ventana vuelve al centro. La vista de diagnóstico (`?debug`) indica el backend y permite alternar «Solo ojos». En táctil y con `prefers-reduced-motion: reduce` la figura queda en reposo.
 
 ## Comprobar
 
 | Comando | Resultado |
 | --- | --- |
 | `npm run build` | Valida GLB con GLTFLoader y genera dist. |
-| `npm run check` | Requiere el servidor en 5183. Prueba Chrome en modo headless y guarda capturas y [mediciones](checks/report.json). |
-| `npm run check:dist` | Tras el build, abre temporalmente la versión compilada en 127.0.0.1:4183 y la cierra. Guarda [mediciones](checks/preview/report.json) y capturas en checks/preview. |
+| `npm run check` | Requiere el servidor de `npm run dev` en 5193. Prueba Chrome en modo headless y guarda capturas y [mediciones](checks/report.json). |
+| `npm run check:dist` | Tras el build, abre temporalmente la versión compilada en 127.0.0.1:4193 y la cierra. Guarda [mediciones](checks/preview/report.json) y capturas en checks/preview. |
 | `npm run export` | Regenera public/david.glb en Blender headless y comprueba sus pesos, jerarquía y posiciones. |
 
-El navegador de prueba es Google Chrome en /Applications. La variable CHROME permite seleccionar otro ejecutable. La prueba exige WebGPU y comprueba el dispositivo de renderer.backend después de inicializar Three. Si el navegador cambia a WebGL 2, la vista de diagnóstico lo indica y la prueba de WebGPU falla.
+El navegador de prueba es Google Chrome. La variable CHROME permite seleccionar otro ejecutable. La prueba exige WebGPU y comprueba el dispositivo de renderer.backend después de inicializar Three. Si el navegador cambia a WebGL 2, la vista de diagnóstico lo indica y la prueba de WebGPU falla.
 
 ## Escultura
 
-Se evaluó el fotograma 1 de `/Volumes/Workspace/Blender/Human/Night_Pilot_2026-12-11/David_Rig_04.blend`. El script usa Blender 5.3 sin interfaz ni guardado del archivo fuente. Las variables BLENDER y SOURCE permiten especificar otras rutas. Se consultaron los ejes y las restricciones de copia de rotación del fotograma 180 de `Motion_Studies_02/David_Mirada_y_Locomocion.blend` como referencia.
+Se evaluó el fotograma 1 de `David_Rig_04.blend` (no incluido en el repositorio). El script usa Blender 5.3 sin interfaz ni guardado del archivo fuente. Las variables BLENDER y SOURCE permiten especificar otras rutas. Se consultaron los ejes y las restricciones de copia de rotación del fotograma 180 de `David_Mirada_y_Locomocion.blend` como referencia.
 
 Se conservan los ajustes activos de forma y la transformación de cada pieza. El torso se recorta por debajo de 1,22 m, fuera del encuadre, sin tapa inferior. Se protege el solapamiento del cuello y se conservan los ojos completos. La cabeza tiene todo su peso en Head y cada ojo a su hueso. El pelo mantiene su parentesco rígido con Head. Las cinco piezas suman 243 921 triángulos, 14 huesos y cero clips. Meshoptimizer de Blender y el decodificador incluido en Three reducen la descarga del GLB a 3 634 336 bytes con precisión de 22 bits.
 
