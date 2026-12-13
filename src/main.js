@@ -90,6 +90,7 @@ async function start() {
     const dt = previous ? Math.min(.05, (now - previous) / 1000) : 0
     previous = now
     figure?.tick(dt)
+    title.tick(dt, camera)
     view.render(dt)
     if (figure) metrics.frames++
   }
@@ -109,12 +110,12 @@ async function start() {
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderer.setSize(innerWidth, innerHeight, false)
-    title.place(camera, distance)
+    title.place(renderer, camera, distance)
     view.resize()
   }
 
   function inspect({ rig, loop, stone, height }) {
-    window.deriva = () => ({ ...metrics, time: loop.time, duration: loop.duration, height: height(), ...rig.report() })
+    window.deriva = () => ({ ...metrics, time: loop.time, duration: loop.duration, height: height(), word: title.report(), ...rig.report() })
     // Inspection helpers for scripts/shots.mjs: azimuth and elevation in degrees, metres elsewhere.
     window.deriva.freeze = time => { frozen = time }
     window.deriva.look = ({ az = 0, el = 0, dist = 1.07, at = [0, 1.67, 0], fov = 25 }) => {
@@ -128,6 +129,9 @@ async function start() {
     window.deriva.debug = { scene, camera, renderer, stone, rig, loop }
   }
   window.addEventListener('resize', resize)
+  window.addEventListener('pointermove', title.move)
+  window.addEventListener('blur', title.leave)
+  document.documentElement.addEventListener('pointerleave', title.leave)
   // Skip the long step after the tab comes back.
   document.addEventListener('visibilitychange', () => { previous = 0 })
   resize()

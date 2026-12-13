@@ -60,6 +60,30 @@ try {
   const back = await state(page)
   assert(!back.tracking && Math.abs(back.look[2][0]) < .6, 'does not come back')
 
+  // The mouse blurs the letter under it and no other; the letter recovers once the mouse has gone.
+  const crop = x => page.screenshot({ clip: { x, y: 330, width: 190, height: 240 } })
+  // Share of strong light-to-dark steps between neighbouring pixels: high when the strokes are sharp.
+  const crispness = async x => page.evaluate(async data => {
+    const image = new Image(); image.src = 'data:image/png;base64,' + data; await image.decode()
+    const c = new OffscreenCanvas(image.width, image.height).getContext('2d'); c.drawImage(image, 0, 0)
+    const { data: d, width } = c.getImageData(0, 0, image.width, image.height)
+    let edges = 0
+    for (let i = 4; i < d.length; i += 4) if (i / 4 % width && Math.abs(d[i] - d[i - 4]) > 45) edges++
+    return edges
+  }, (await crop(x)).toString('base64'))
+  const letterD = 50, letterA = 1040
+  const before = [await crispness(letterD), await crispness(letterA)]
+  await page.mouse.move(205, 450)
+  await page.waitForTimeout(900)
+  const during = [await crispness(letterD), await crispness(letterA)]
+  await page.screenshot({ path: output + 'word-hover.png' })
+  await page.mouse.move(640, 880)
+  await page.waitForTimeout(1500)
+  const after = [await crispness(letterD), await crispness(letterA)]
+  console.log('word', { before, during, after })
+  assert(during[0] < before[0] * .85 && Math.abs(during[1] - before[1]) < before[1] * .03, 'the mouse does not blur just its letter')
+  assert(Math.abs(after[0] - before[0]) < before[0] * .03, 'the letter does not recover')
+
   // Chrome stops serving new pages once several keep WebGPU running, so each one closes when done.
   await page.close()
 
@@ -113,6 +137,7 @@ try {
   await ready(calm)
   const c0 = await state(calm); await calm.mouse.move(30, 30); await calm.waitForTimeout(600); const c1 = await state(calm)
   assert.equal(c0.time, c1.time); assert.deepEqual(c0.eyes, c1.eyes)
+  assert.equal(c1.word.strength, 0, 'word reacts with reduced motion')
   await calm.close()
 
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 })
@@ -121,7 +146,8 @@ try {
   await ready(phone)
   await phone.touchscreen.tap(80, 140)
   await phone.waitForTimeout(800)
-  assert(!(await state(phone)).tracking)
+  const touched = await state(phone)
+  assert(!touched.tracking && touched.word.strength === 0, 'touch moves something')
   await phone.screenshot({ path: output + 'touch.png' })
   await phone.close()
 
