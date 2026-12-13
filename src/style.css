@@ -13,6 +13,14 @@ p { position: absolute; inset: auto 10% 12%; margin: 0; text-align: center; text
 aside { position: fixed; left: 16px; bottom: 16px; font: 12px ui-monospace, monospace; background: #1a1310de; padding: 8px 12px; border-radius: 6px; }
 aside button { margin-left: 10px; padding: 6px 9px; color: inherit; font: inherit; background: none; border: 1px solid #9a8776; border-radius: 4px; cursor: pointer; }
 aside button[aria-pressed=true] { background: #e9decb; color: #241a15; }
+/* Frost Lab logo, level with the sound wave across the page: the 12px is the padding of that button. */
+#brand { position: fixed; top: calc(max(14px, env(safe-area-inset-top)) + 3px); left: calc(max(14px, env(safe-area-inset-left)) + 12px);
+  width: 37px; height: 42px; overflow: hidden; color: inherit; -webkit-tap-highlight-color: transparent; animation: lighten 1s .6s linear both; }
+#brand:focus-visible { outline: 1px solid #9a8776; outline-offset: 5px; }
+#brand span { display: block; transition: transform .38s cubic-bezier(.22, .68, .2, 1); }
+#brand svg { display: block; width: 37px; height: 42px; }
+#brand:hover span, #brand:focus-visible span { transform: translateY(-42px); }
+@media (prefers-reduced-motion: reduce) { #brand span { transition: none; } }
 /* Sound. The wave is twice as wide as it needs to be and slides one wavelength, so the loop has no seam.
    Only its height and its opacity change with the state: it never stops moving. */
 #sound { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
