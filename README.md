@@ -39,6 +39,8 @@ En táctil flota sin seguir al dedo. Con `prefers-reduced-motion: reduce` se det
 - **Mirada.** `src/gaze.js` suma el giro sobre la pose animada: pecho 9 %, cuello 23 % y cabeza 46 %. Los ojos cubren el resto, hasta 21°.
 - **Mármol.** `src/stone.js` genera las vetas sin texturas y añade una brisa leve en el paño.
 - **Ambiente.** `src/air.js` dibuja el polvo y una sombra en el suelo que cambia con la altura. `src/light.js` contiene las luces.
+- **Música.** `src/music.js` la sintetiza en vivo con Web Audio, sin archivos: un bajo que se desliza bajo acordes casi quietos, una pregunta de cuatro notas que no se resuelve, golpes graves y aire. Las duraciones y pausas son aleatorias. Los volúmenes están en `LEVEL`; cuánto se inclina cada capa hacia el mouse, en `LEAN` y `FOLLOW`.
+- **Sonido y botón.** `src/sound.js` la arranca con el primer clic o toque en cualquier parte, porque el navegador no permite sonar antes. La onda de la esquina superior derecha la silencia y la reactiva. Al ocultar la pestaña se detiene.
 
 Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 
@@ -49,6 +51,7 @@ Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 | `npm run build` | Valida el modelo, el bucle y la unión del cuello, y genera `dist` |
 | `npm run check` | Con `npm run dev` abierto, prueba la escena en Chrome y guarda capturas y [mediciones](checks/flotando/report.json) |
 | `npm run check:dist` | Prueba la versión compilada en el puerto 4193 y guarda sus [mediciones](checks/flotando/preview/report.json) |
+| `node scripts/sound.mjs` | Con `npm run dev` abierto, mide volumen, graves y dirección de la música y prueba el botón. Con una ruta `.wav` guarda dos minutos |
 | `node scripts/gpu.mjs` | Mide el tiempo de cuadro |
 
 Las pruebas buscan Google Chrome en su ubicación habitual de macOS. Usa la variable `CHROME` para indicar otro ejecutable.

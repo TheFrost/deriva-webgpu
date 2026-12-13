@@ -7,6 +7,7 @@ import { floating } from './float.js'
 import { air } from './air.js'
 import { word } from './word.js'
 import { stage } from './stage.js'
+import { sound } from './sound.js'
 
 const status = document.querySelector('[role=status]')
 const params = new URLSearchParams(location.search)
@@ -77,7 +78,7 @@ async function start() {
     if (debug) {
       document.querySelector('aside').hidden = false
       document.querySelector('output').textContent = backend
-      document.querySelector('button').onclick = e => e.currentTarget.setAttribute('aria-pressed', String(rig.toggle()))
+      document.querySelector('aside button').onclick = e => e.currentTarget.setAttribute('aria-pressed', String(rig.toggle()))
     }
     window.addEventListener('blur', rig.reset)
     document.documentElement.addEventListener('pointerleave', rig.reset)
@@ -160,6 +161,7 @@ async function start() {
   await view.arrive(david, FIGURE_IN, { from: DEPTH })
 }
 
+sound(document.querySelector('#sound'))
 start().catch(error => {
   console.error(error)
   status.textContent = 'No se pudo cargar David. Comprueba el modelo y la aceleración gráfica.'

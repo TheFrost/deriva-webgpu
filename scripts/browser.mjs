@@ -155,7 +155,7 @@ try {
   watch(debug)
   await debug.goto(url + '?debug&verify')
   await ready(debug)
-  await debug.getByRole('button').click()
+  await debug.getByRole('button', { name: 'Solo ojos' }).click()
   await debug.mouse.move(1000, fy)
   await settle(debug)
   assert(Math.abs((await state(debug)).look[2][0]) < .2, 'eyes-only mode moves the head')
