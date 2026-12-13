@@ -31,6 +31,8 @@ En táctil flota sin seguir al dedo. Con `prefers-reduced-motion: reduce` se det
 
 ## Cómo funciona
 
+- **Entrada.** El fondo sube desde negro en 1 s. «DERIVA» se enfoca letra por letra, de izquierda a derecha, se queda sola 2 s y David avanza desde atrás hasta quedar delante de ella. Los tiempos y la distancia son `LETTER_IN`, `STAGGER`, `HOLD`, `FIGURE_IN` y `DEPTH` en `src/main.js`; el desenfoque es `BLUR` en `src/stage.js`. `?verify` omite la entrada y `?verify&intro` la conserva.
+- **Palabra.** `src/word.js` coloca las letras en la escena, 1,25 m detrás de David, a partir de un atlas MSDF. Usa Inter ExtraLight (licencia OFL). `node scripts/word.mjs` regenera el atlas; ahí se cambian el texto, el peso y el espaciado.
 - **Modelo.** `public/david.glb` tiene 6 mallas, 465 115 triángulos, 34 huesos y un clip de 10 s. Pesa 3,7 MB con Meshopt.
 - **Flotación.** `src/float.js` reproduce el clip. La pose flotante es la pose de enlace del rig.
 - **Mirada.** `src/gaze.js` suma el giro sobre la pose animada: pecho 9 %, cuello 23 % y cabeza 46 %. Los ojos cubren el resto, hasta 21°.

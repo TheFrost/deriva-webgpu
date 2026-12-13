@@ -26,9 +26,16 @@ export function prepareRestSpace(root) {
   return root
 }
 
-export async function loadSculpture(url) {
+/** Download and decoding are separate so the heavy half can wait for a moment when nothing moves. */
+export async function fetchSculpture(url) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(url + ' ' + response.status)
+  return response.arrayBuffer()
+}
+
+export async function decodeSculpture(bytes) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-  const { scene, animations } = await loader.loadAsync(url)
+  const { scene, animations } = await loader.parseAsync(bytes, '')
   for (const name of ['Root', 'Chest', 'Neck', 'Head', 'EyeL', 'EyeR']) {
     if (!scene.getObjectByName(name)?.isBone) throw new Error('Missing gaze joint ' + name)
   }

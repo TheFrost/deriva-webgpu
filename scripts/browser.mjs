@@ -60,12 +60,60 @@ try {
   const back = await state(page)
   assert(!back.tracking && Math.abs(back.look[2][0]) < .6, 'does not come back')
 
+  // Chrome stops serving new pages once several keep WebGPU running, so each one closes when done.
+  await page.close()
+
+  // Entrance: backdrop from black, the word comes into focus letter by letter and stays, then the figure comes forward in front of it.
+  const entrance = async (options, route) => {
+    const opening = await browser.newPage({ viewport, ...options })
+    watch(opening)
+    if (route) await opening.route('**/david.glb', route)
+    await opening.addInitScript(() => {
+      const log = window.log = []
+      const sample = () => {
+        const main = document.querySelector('main')
+        if (main) log.push({ now: performance.now(), back: +getComputedStyle(main, '::before').opacity, ...window.entrance?.() })
+        requestAnimationFrame(sample)
+      }
+      sample()
+    })
+    await opening.goto(url + '?verify&intro')
+    await opening.waitForFunction(() => window.entrance?.().shown[1], null, { timeout: 30000 })
+    await opening.mouse.move(14, 300)
+    await settle(opening)
+    const log = await opening.evaluate(() => window.log), end = await state(opening)
+    await opening.close()
+    const word = log.filter(s => s.arriving === 0), figure = log.filter(s => s.arriving === 1)
+    const longest = part => Math.max(...part.slice(1).map((s, i) => s.now - part[i].now))
+    const result = { wordIn: word.at(-1).now - word[0].now, wordAlone: figure[0].now - word.at(-1).now,
+      figureIn: figure.at(-1).now - figure[0].now, longestFrame: { word: longest(word), figure: longest(figure) } }
+    console.log('entrance', result)
+    assert(log[0].back < .2 && word.every(s => s.back === 1), 'backdrop does not come from black first')
+    assert(result.wordAlone > 1900, 'the word is not left alone long enough')
+    assert(figure.every(s => s.shown[0]), 'the word does not stay')
+    assert(log.at(-1).shown.every(Boolean))
+    assert.equal(end.tracking, !options.reducedMotion, 'wrong tracking after the entrance')
+    for (const part of [word, figure]) {
+      assert(part.every((s, i) => !i || part[i - 1].pieces.every((p, k) => s.pieces[k].blur <= p.blur)), 'focus goes back and forth')
+      assert(options.reducedMotion ? part.every(s => s.depth === 0 && s.pieces.every(p => p.blur === 0)) : part[1].pieces[0].blur > 15, 'wrong blur')
+    }
+    assert(word[0].pieces.length === 1 && word.at(-1).pieces.length === 6 && figure.every(s => s.pieces.length === 1), 'wrong pieces')
+    assert(word.every(s => s.pieces.every((p, i) => !i || p.opacity <= s.pieces[i - 1].opacity)), 'letters do not go left to right')
+    if (!options.reducedMotion) assert(figure[1].depth > 1.5, 'the figure does not come forward')
+    return result
+  }
+  report.entrance = await entrance({})
+  await entrance({ reducedMotion: 'reduce' })
+  // Slow connection: the word does not wait for the sculpture.
+  await entrance({}, async route => { await new Promise(done => setTimeout(done, 6000)); await route.continue() })
+
   const calm = await browser.newPage({ viewport, reducedMotion: 'reduce' })
   watch(calm)
   await calm.goto(url + '?verify')
   await ready(calm)
   const c0 = await state(calm); await calm.mouse.move(30, 30); await calm.waitForTimeout(600); const c1 = await state(calm)
   assert.equal(c0.time, c1.time); assert.deepEqual(c0.eyes, c1.eyes)
+  await calm.close()
 
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 })
   watch(phone)
@@ -75,6 +123,7 @@ try {
   await phone.waitForTimeout(800)
   assert(!(await state(phone)).tracking)
   await phone.screenshot({ path: output + 'touch.png' })
+  await phone.close()
 
   const debug = await browser.newPage({ viewport })
   watch(debug)

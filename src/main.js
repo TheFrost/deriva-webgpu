@@ -1,16 +1,25 @@
-import { loadSculpture } from './model.js'
+import { decodeSculpture, fetchSculpture } from './model.js'
 import { lighting } from './light.js'
 import * as THREE from 'three/webgpu'
 import { gaze } from './gaze.js'
 import { carrara } from './stone.js'
 import { floating } from './float.js'
 import { air } from './air.js'
+import { word } from './word.js'
+import { stage } from './stage.js'
 
 const status = document.querySelector('[role=status]')
 const params = new URLSearchParams(location.search)
 const debug = params.has('debug')
 const verify = params.has('verify')
 const bust = params.has('busto')
+// Inspection scripts want the finished scene at once; ?verify&intro keeps the entrance.
+const entrance = !verify || params.has('intro')
+// Seconds. The word comes in letter by letter: LETTER_IN is one letter, STAGGER the gap between two starts.
+const LETTER_IN = 1.4, STAGGER = .12, HOLD = 2, FIGURE_IN = 2.2
+const DEPTH = 2.4   // metres behind its place where the figure starts
+
+const wait = seconds => new Promise(done => setTimeout(done, seconds * 1000))
 
 async function start() {
   const canvas = document.querySelector('canvas')
@@ -20,48 +29,69 @@ async function start() {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.setClearColor(0x000000, 0)
-  const [{ sculpture, clip }] = await Promise.all([loadSculpture('/david.glb'), renderer.init()])
-  // The glTF root is a Group. Rendered on its own, three swaps in an empty Scene for the
-  // shadow and environment passes, so neither would ever reach the stone.
-  const scene = new THREE.Scene()
-  scene.add(sculpture)
+  const download = fetchSculpture('/david.glb')
+  download.catch(() => {})   // reported by whoever awaits it below
+  const [title] = await Promise.all([word('/deriva-msdf.png'), renderer.init()])
+  const scene = new THREE.Scene(), david = new THREE.Group()
+  scene.add(title.mesh, david)
   const device = renderer.backend.device
   const backend = renderer.backend.isWebGPUBackend && device ? 'WebGPU' : 'WebGL 2'
   const info = device?.adapterInfo
   const gpu = info && { vendor: info.vendor, architecture: info.architecture, device: info.device,
     description: info.description, isFallbackAdapter: info.isFallbackAdapter }
   console.info('Deriva', backend, gpu)
-  // Seen whole, he stands three times further away: the veining is drawn larger to match.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const block = { metresPerUnit: .62, veins: .62, stains: .26, clouds: .75 }
-  const stone = carrara(block)
-  const body = carrara({ ...block, breeze: reduced ? 0 : .0065 })
-  sculpture.traverse(o => {
-    if (!o.isMesh) return
-    o.material = /Drap|Cuerpo/.test(o.name) ? body : stone
-    o.castShadow = o.receiveShadow = true
-    o.frustumCulled = false
-  })
-  lighting(scene, renderer)
   const camera = new THREE.PerspectiveCamera(24, 1, .5, 14)
-  const loop = floating(sculpture, clip)
-  const rig = gaze(sculpture, camera)
-  const surroundings = air(scene, reduced)
-  const root = sculpture.getObjectByName('Root')
-  const ground = root.position.y
+  const view = stage(renderer, scene, camera, [title.mesh, david], reduced, title.count)
   const metrics = { backend, gpu, frames: 0 }
-  let previous = 0, frozen = null
+  let previous = 0, frozen = null, figure = null
+
+  async function build() {
+    const { sculpture, clip } = await decodeSculpture(await download)
+    david.add(sculpture)
+    // Seen whole, he stands three times further away: the veining is drawn larger to match.
+    const block = { metresPerUnit: .62, veins: .62, stains: .26, clouds: .75 }
+    const stone = carrara(block)
+    const body = carrara({ ...block, breeze: reduced ? 0 : .0065 })
+    sculpture.traverse(o => {
+      if (!o.isMesh) return
+      o.material = /Drap|Cuerpo/.test(o.name) ? body : stone
+      o.castShadow = o.receiveShadow = true
+      o.frustumCulled = false
+    })
+    lighting(scene, renderer)
+    const loop = floating(sculpture, clip)
+    const rig = gaze(sculpture, camera)
+    const surroundings = air(david, reduced)
+    const root = sculpture.getObjectByName('Root')
+    const ground = root.position.y
+    figure = {
+      tick(dt) {
+        if (frozen !== null) loop.seek(frozen)
+        else loop.tick(rig.reduced.matches ? 0 : dt)
+        rig.tick(dt)
+        surroundings.tick(root.position.y - ground)
+      }
+    }
+    if (verify) inspect({ rig, loop, stone, height: () => root.position.y - ground })
+    if (debug) {
+      document.querySelector('aside').hidden = false
+      document.querySelector('output').textContent = backend
+      document.querySelector('button').onclick = e => e.currentTarget.setAttribute('aria-pressed', String(rig.toggle()))
+    }
+    window.addEventListener('blur', rig.reset)
+    document.documentElement.addEventListener('pointerleave', rig.reset)
+    window.addEventListener('pointermove', rig.move)
+    figure.tick(0)
+    await view.warm(david)
+  }
 
   function draw(now) {
     const dt = previous ? Math.min(.05, (now - previous) / 1000) : 0
     previous = now
-    if (frozen !== null) loop.seek(frozen)
-    else loop.tick(rig.reduced.matches ? 0 : dt)
-    rig.tick(dt)
-    surroundings.tick(root.position.y - ground)
-    renderer.render(scene, camera)
-    metrics.frames++
-    status.hidden = true
+    figure?.tick(dt)
+    view.render(dt)
+    if (figure) metrics.frames++
   }
 
   function resize() {
@@ -79,10 +109,12 @@ async function start() {
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderer.setSize(innerWidth, innerHeight, false)
+    title.place(camera, distance)
+    view.resize()
   }
 
-  if (verify) {
-    window.deriva = () => ({ ...metrics, time: loop.time, duration: loop.duration, height: root.position.y - ground, ...rig.report() })
+  function inspect({ rig, loop, stone, height }) {
+    window.deriva = () => ({ ...metrics, time: loop.time, duration: loop.duration, height: height(), ...rig.report() })
     // Inspection helpers for scripts/shots.mjs: azimuth and elevation in degrees, metres elsewhere.
     window.deriva.freeze = time => { frozen = time }
     window.deriva.look = ({ az = 0, el = 0, dist = 1.07, at = [0, 1.67, 0], fov = 25 }) => {
@@ -95,19 +127,33 @@ async function start() {
     }
     window.deriva.debug = { scene, camera, renderer, stone, rig, loop }
   }
-  if (debug) {
-    document.querySelector('aside').hidden = false
-    document.querySelector('output').textContent = backend
-    document.querySelector('button').onclick = e => e.currentTarget.setAttribute('aria-pressed', String(rig.toggle()))
-  }
   window.addEventListener('resize', resize)
-  window.addEventListener('blur', rig.reset)
-  document.documentElement.addEventListener('pointerleave', rig.reset)
-  window.addEventListener('pointermove', rig.move)
   // Skip the long step after the tab comes back.
   document.addEventListener('visibilitychange', () => { previous = 0 })
   resize()
+  if (verify) window.entrance = view.report
+
+  if (!entrance) {
+    document.documentElement.classList.add('skip')
+    await build()
+    view.show(title.mesh)
+    view.show(david)
+    renderer.setAnimationLoop(draw)
+    return
+  }
+  await view.warm(title.mesh)
   renderer.setAnimationLoop(draw)
+  // Decoding and compiling block the page for a moment. That happens before the word moves or, on a slow
+  // connection, once it is still: never halfway through a fade.
+  const backdrop = Promise.all(document.querySelector('main').getAnimations({ subtree: true }).map(a => a.finished))
+  const early = await Promise.race([download.then(() => true), backdrop.then(() => false)])
+  if (early) await build()
+  await backdrop
+  await view.arrive(title.mesh, LETTER_IN, { pieces: () => title.boxes(camera), stagger: STAGGER })
+  const held = wait(HOLD)
+  if (!early) await build()
+  await held
+  await view.arrive(david, FIGURE_IN, { from: DEPTH })
 }
 
 start().catch(error => {

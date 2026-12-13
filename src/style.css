@@ -1,10 +1,15 @@
-html, body { margin: 0; background: #1c1512; color: #d9d9d1; font: 13px system-ui, sans-serif; }
-main {
-  position: fixed; inset: 0;
+html, body { margin: 0; background: #000; color: #d9d9d1; font: 13px system-ui, sans-serif; }
+main { position: fixed; inset: 0; }
+/* The entrance starts here, from black. The word and the figure follow inside the scene (src/stage.js). */
+main::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  animation: lighten 1s linear both;
   background: radial-gradient(ellipse 60% 80% at 45% 40%, #4a3a32 0, #31261f 46%, #1a1310 100%);
 }
+.skip main::before { animation: none; }
+@keyframes lighten { from { opacity: 0; } }
 canvas { width: 100%; height: 100%; display: block; }
-p { position: absolute; inset: 42% 10% auto; text-align: center; text-transform: uppercase; letter-spacing: .28em; }
+p { position: absolute; inset: auto 10% 12%; margin: 0; text-align: center; text-transform: uppercase; letter-spacing: .28em; }
 aside { position: fixed; left: 16px; bottom: 16px; font: 12px ui-monospace, monospace; background: #1a1310de; padding: 8px 12px; border-radius: 6px; }
 button { margin-left: 10px; padding: 6px 9px; color: inherit; font: inherit; background: none; border: 1px solid #9a8776; border-radius: 4px; cursor: pointer; }
 button[aria-pressed=true] { background: #e9decb; color: #241a15; }
