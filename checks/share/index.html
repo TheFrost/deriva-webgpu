@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriva · Comparativa de mármol</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#e9e6dc; background:#070d10; font:15px system-ui }
+main { margin:2vh auto; width:min(96vw,114vh,1280px) }
+header,footer { display:flex; justify-content:space-between; align-items:center; gap:12px }
+header { padding:12px 0 16px } b { font:normal 23px Georgia,serif; letter-spacing:.12em }
+a { color:inherit; text-underline-offset:.3em }
+figure { position:relative; margin:0; --edge:50%; aspect-ratio:1280/900; overflow:hidden }
+img { display:block; position:absolute; inset:0; width:100% }
+img+img { clip-path:inset(0 calc(100% - var(--edge)) 0 0) }
+figure::after { content:''; position:absolute; inset:0 auto 0 var(--edge); width:1px; background:#f3f2dbab }
+input { flex:1; width:100%; accent-color:#d9cba5; cursor:ew-resize }
+footer { padding:18px 0 } small { color:#a7b7b5 }
+</style>
+<main>
+<header><b>DERIVA</b><a href="03-tres-cuartos.png">Ver tres cuartos</a></header>
+<figure><img src="02-despues.png" alt="Mármol ajustado"><img src="01-antes.png" alt="Versión original"></figure>
+<footer><a href="01-antes.png">Antes</a><input aria-label="Porcentaje de la imagen original" type="range" value="50" min="0" max="100"><a href="02-despues.png">Después</a></footer>
+<small>Desliza para comparar los dos renders. Misma cámara y pose, 1280 × 900.</small>
+</main>
+<script>document.querySelector('input').oninput=e=>document.querySelector('figure').style.setProperty('--edge',e.target.value+'%')</script>
+</html>

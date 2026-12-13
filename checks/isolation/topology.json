@@ -1,0 +1,79 @@
+{
+  "Frost_David_Cabeza_AD04": {
+    "degenerate_jaw": 419,
+    "degenerate_other": 21342,
+    "opposed_other": 280,
+    "degenerate_nose": 1389,
+    "coincident_nose": 72,
+    "opposed_nose": 31,
+    "coincident_other": 2212,
+    "degenerate_eyes": 3299,
+    "opposed_eyes": 85,
+    "opposed_jaw": 53,
+    "coincident_eyes": 227,
+    "coincident_jaw": 6,
+    "multiple_other": 14594,
+    "winding_jaw": 168,
+    "multiple_jaw": 323,
+    "winding_other": 3596,
+    "multiple_nose": 1031,
+    "winding_nose": 395,
+    "multiple_eyes": 2416,
+    "winding_eyes": 977,
+    "boundary_other": 872,
+    "self_other": 334,
+    "self_nose": 38,
+    "self_jaw": 16,
+    "self_eyes": 94
+  },
+  "Frost_David_Cuerpo_AD11": {
+    "opposed_other": 18,
+    "degenerate_other": 5,
+    "boundary_other": 779,
+    "multiple_other": 2,
+    "winding_other": 1,
+    "self_other": 1
+  },
+  "Ojo_Der": {
+    "degenerate_eyes": 1247,
+    "coincident_eyes": 442,
+    "multiple_eyes": 611,
+    "winding_eyes": 152,
+    "self_eyes": 1
+  },
+  "Ojo_Izq": {
+    "degenerate_eyes": 1248,
+    "coincident_eyes": 444,
+    "multiple_eyes": 598,
+    "winding_eyes": 152
+  },
+  "Frost_Hair_Carved": {
+    "degenerate_other": 1326,
+    "opposed_other": 470,
+    "coincident_other": 3,
+    "multiple_other": 1026,
+    "winding_other": 488,
+    "boundary_other": 6,
+    "self_other": 138
+  },
+  "Frost_David_Cabeza_AD04 x Frost_David_Cuerpo_AD11": {
+    "other": 3445,
+    "minHeight": 1.5579426288604736,
+    "maxHeight": 1.5631508827209473
+  },
+  "Frost_David_Cabeza_AD04 x Ojo_Der": {
+    "eyes": 1107,
+    "minHeight": 1.7200520038604736,
+    "maxHeight": 1.7431639432907104
+  },
+  "Frost_David_Cabeza_AD04 x Ojo_Izq": {
+    "eyes": 1194,
+    "minHeight": 1.7200520038604736,
+    "maxHeight": 1.7431639432907104
+  },
+  "Frost_David_Cabeza_AD04 x Frost_Hair_Carved": {
+    "other": 1715,
+    "minHeight": 1.7080076932907104,
+    "maxHeight": 1.8434243202209473
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "Frost_David_Cabeza_AD04": {
+    "boundary_other": 1068
+  },
+  "Frost_David_Cuerpo_AD11": {
+    "boundary_other": 779
+  },
+  "Ojo_Der": {},
+  "Ojo_Izq": {},
+  "Frost_Hair_Carved": {
+    "opposed_other": 36,
+    "boundary_other": 132
+  },
+  "Frost_David_Cabeza_AD04 x Frost_David_Cuerpo_AD11": {
+    "other": 5853,
+    "minHeight": 1.5579266548156738,
+    "maxHeight": 1.5634799003601074
+  },
+  "Frost_David_Cabeza_AD04 x Ojo_Der": {
+    "eyes": 303,
+    "minHeight": 1.719789981842041,
+    "maxHeight": 1.7371916770935059
+  },
+  "Frost_David_Cabeza_AD04 x Ojo_Izq": {
+    "eyes": 308,
+    "minHeight": 1.7255158424377441,
+    "maxHeight": 1.7371710538864136
+  },
+  "Frost_David_Cabeza_AD04 x Frost_Hair_Carved": {
+    "other": 1725,
+    "minHeight": 1.7078160047531128,
+    "maxHeight": 1.8441252708435059
+  }
+}

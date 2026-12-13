@@ -1,0 +1,350 @@
+{
+  "marble": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 17,
+      "dark": 474,
+      "p99": 215,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 14,
+      "p01": 18,
+      "dark": 537,
+      "p99": 212,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 14,
+      "p01": 25,
+      "dark": 389,
+      "p99": 202,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 28,
+      "dark": 1575,
+      "p99": 215,
+      "clipped": 0
+    }
+  },
+  "motion": {
+    "durationMs": 1666.6,
+    "frames": 101,
+    "medianMs": 16.699999999999932,
+    "p95Ms": 16.700000000000273
+  },
+  "clay": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 18,
+      "dark": 469,
+      "p99": 212,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 16,
+      "p01": 21,
+      "dark": 486,
+      "p99": 212,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 22,
+      "p01": 29,
+      "dark": 296,
+      "p99": 201,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 30,
+      "dark": 1408,
+      "p99": 213,
+      "clipped": 0
+    }
+  },
+  "uniform": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 23,
+      "p01": 42,
+      "dark": 72,
+      "p99": 214,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 23,
+      "p01": 26,
+      "dark": 303,
+      "p99": 214,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 23,
+      "p01": 29,
+      "dark": 295,
+      "p99": 206,
+      "clipped": 0
+    },
+    "face": {
+      "min": 23,
+      "p01": 42,
+      "dark": 471,
+      "p99": 214,
+      "clipped": 0
+    }
+  },
+  "light": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 7,
+      "dark": 1081,
+      "p99": 220,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 8,
+      "p01": 17,
+      "dark": 879,
+      "p99": 225,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 14,
+      "p01": 23,
+      "dark": 1131,
+      "p99": 204,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 22,
+      "dark": 5373,
+      "p99": 223,
+      "clipped": 0
+    }
+  },
+  "shadow": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 17,
+      "dark": 474,
+      "p99": 215,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 14,
+      "p01": 18,
+      "dark": 537,
+      "p99": 212,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 14,
+      "p01": 25,
+      "dark": 389,
+      "p99": 202,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 28,
+      "dark": 1575,
+      "p99": 215,
+      "clipped": 0
+    }
+  },
+  "bias": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 17,
+      "dark": 474,
+      "p99": 215,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 14,
+      "p01": 18,
+      "dark": 537,
+      "p99": 212,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 14,
+      "p01": 25,
+      "dark": 389,
+      "p99": 202,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 28,
+      "dark": 1575,
+      "p99": 215,
+      "clipped": 0
+    }
+  },
+  "ao": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 21,
+      "p01": 40,
+      "dark": 77,
+      "p99": 216,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 19,
+      "p01": 22,
+      "dark": 381,
+      "p99": 214,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 14,
+      "p01": 25,
+      "dark": 386,
+      "p99": 207,
+      "clipped": 0
+    },
+    "face": {
+      "min": 19,
+      "p01": 39,
+      "dark": 664,
+      "p99": 215,
+      "clipped": 0
+    }
+  },
+  "flat": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 226,
+      "p01": 226,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 226,
+      "p01": 226,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 226,
+      "p01": 226,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    },
+    "face": {
+      "min": 226,
+      "p01": 226,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    }
+  },
+  "baked": {
+    "backend": "WebGPU",
+    "gpu": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "eyes": {
+      "min": 0,
+      "p01": 104,
+      "dark": 3,
+      "p99": 226,
+      "clipped": 0
+    },
+    "nose": {
+      "min": 173,
+      "p01": 197,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    },
+    "jaw": {
+      "min": 207,
+      "p01": 210,
+      "dark": 0,
+      "p99": 226,
+      "clipped": 0
+    },
+    "face": {
+      "min": 0,
+      "p01": 179,
+      "dark": 3,
+      "p99": 226,
+      "clipped": 0
+    }
+  }
+}

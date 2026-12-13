@@ -1,0 +1,24 @@
+{
+  "name": "deriva-webgpu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5193 --strictPort",
+    "build": "node scripts/check-glb.mjs && node scripts/check-motion.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4193 --strictPort",
+    "export": "bash scripts/export.sh",
+    "check": "node scripts/browser.mjs",
+    "check:dist": "node scripts/check-dist.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "1.66.0",
+    "vite": "8.4.2"
+  }
+}
