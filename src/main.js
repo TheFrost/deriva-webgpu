@@ -161,7 +161,7 @@ async function start() {
   await view.arrive(david, FIGURE_IN, { from: DEPTH })
 }
 
-sound(document.querySelector('#sound'))
+sound(document.querySelector('#sound'), document.querySelector('#hint'))
 start().catch(error => {
   console.error(error)
   status.textContent = 'No se pudo cargar David. Comprueba el modelo y la aceleración gráfica.'

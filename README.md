@@ -42,7 +42,7 @@ En táctil flota sin seguir al dedo. Con `prefers-reduced-motion: reduce` se det
 - **Mármol.** `src/stone.js` genera las vetas sin texturas y añade una brisa leve en el paño.
 - **Ambiente.** `src/air.js` dibuja el polvo y una sombra en el suelo que cambia con la altura. `src/light.js` contiene las luces.
 - **Música.** `src/music.js` la sintetiza en vivo con Web Audio, sin archivos: un bajo que se desliza bajo acordes casi quietos, una pregunta de cuatro notas que no se resuelve, golpes graves y aire. Las duraciones y pausas son aleatorias. Los volúmenes están en `LEVEL`; cuánto se inclina cada capa hacia el mouse, en `LEAN` y `FOLLOW`.
-- **Sonido y botón.** `src/sound.js` la arranca con el primer clic o toque en cualquier parte, porque el navegador no permite sonar antes. La onda de la esquina superior derecha la silencia y la reactiva. Al ocultar la pestaña se detiene.
+- **Sonido y botón.** `src/sound.js` la arranca con el primer clic o toque en cualquier parte, porque el navegador no permite sonar antes. Un aviso en la esquina inferior izquierda lo pide y desaparece con esa primera interacción. La onda de la esquina superior derecha la silencia y la reactiva. Al ocultar la pestaña se detiene.
 
 Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 

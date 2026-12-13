@@ -4,7 +4,7 @@ const FADE = { first: 1.6, on: .5, off: .25 }   // time constants, in seconds
 
 /** Plays the music and keeps the wave in the corner telling the truth: it only swells while there is sound.
  *  Browsers do not let a page play before the visitor clicks or taps, so the first click anywhere starts it. */
-export function sound(button) {
+export function sound(button, hint) {
   let ctx, master, piece, resting, wanted = false, side = 0
 
   function create() {
@@ -35,6 +35,7 @@ export function sound(button) {
   function set(on) {
     const fade = ctx ? FADE.on : FADE.first
     wanted = on
+    hint.classList.add('done')
     if (on) play(fade)
     else rest()
     show()

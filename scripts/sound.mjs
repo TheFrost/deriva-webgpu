@@ -84,10 +84,13 @@ try {
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + what.replaceAll(' ', '-') + '.png', clip: { x: 980, y: 0, width: 300, height: 120 } })
   }
   await page.waitForFunction(() => window.deriva?.().frames > 3, null, { timeout: 30000 })
+  const hint = page.locator('#hint')
+  assert(await hint.isVisible(), 'no hint before the first click')
   await page.mouse.move(400, 400)
   await expect('false', .07, 'before any click')
   await page.mouse.click(400, 400)
   await expect('true', 1, 'first click anywhere')
+  assert(await hint.isHidden(), 'the hint stays after the first click')
   await page.mouse.click(400, 400)
   await expect('true', 1, 'later clicks change nothing')
   await button.click()
@@ -98,6 +101,7 @@ try {
   await page.reload()
   await button.click()
   await expect('true', 1, 'button as first click')
+  assert(await hint.isHidden(), 'the hint stays after the button')
   assert.deepEqual(errors, [])
   console.log('PASS')
 } finally {

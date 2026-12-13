@@ -35,3 +35,10 @@ aside button[aria-pressed=true] { background: #e9decb; color: #241a15; }
 #sound path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: wave 2.8s linear infinite; }
 @keyframes wave { to { transform: translateX(24px); } }
 @media (prefers-reduced-motion: reduce) { #sound path { animation: none; } }
+/* Asks for the first click or tap. It lets the pointer through: the whole page is the target. */
+#hint { position: fixed; left: calc(max(14px, env(safe-area-inset-left)) + 12px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 12px);
+  font-size: 12px; letter-spacing: .02em; opacity: .75; pointer-events: none; transition: opacity .6s, visibility .6s; animation: lighten 1s .6s linear backwards; }
+#hint.done { opacity: 0; visibility: hidden; }
+#hint .touch { display: none; }
+@media (hover: none) and (pointer: coarse) { #hint .mouse { display: none; } #hint .touch { display: inline; } }
+main:has(aside:not([hidden])) ~ #hint { bottom: 72px; }   /* above the panel of ?debug */
