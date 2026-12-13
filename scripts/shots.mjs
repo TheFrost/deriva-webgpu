@@ -21,7 +21,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   page.on('pageerror', e => console.error('PAGEERROR', e.message))
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text().slice(0, 900)) })
-  await page.goto('http://127.0.0.1:5185/?verify' + query)
+  await page.goto('http://127.0.0.1:5185/?cuerpo&verify' + query)
   await page.waitForFunction(() => window.deriva?.().frames > 5, null, { timeout: 30000 })
   const phase = process.env.T; if (phase) await page.evaluate(t => window.deriva.freeze(t), +phase)
   for (const name of pick && pick !== 'all' ? pick.split(',') : Object.keys(views)) {

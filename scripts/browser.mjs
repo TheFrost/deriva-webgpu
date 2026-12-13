@@ -21,7 +21,7 @@ const settle = page => page.waitForTimeout(2600)
 try {
   const page = await browser.newPage({ viewport })
   watch(page)
-  await page.goto(url + '?verify')
+  await page.goto(url + '?cuerpo&verify')
   await ready(page)
   const report = { chrome: browser.version(), viewport, positions: {}, loop: [] }
 
@@ -101,7 +101,7 @@ try {
       }
       sample()
     })
-    await opening.goto(url + '?verify&intro')
+    await opening.goto(url + '?cuerpo&verify&intro')
     await opening.waitForFunction(() => window.entrance?.().shown[1], null, { timeout: 30000 })
     await opening.mouse.move(14, 300)
     await settle(opening)
@@ -133,7 +133,7 @@ try {
 
   const calm = await browser.newPage({ viewport, reducedMotion: 'reduce' })
   watch(calm)
-  await calm.goto(url + '?verify')
+  await calm.goto(url + '?cuerpo&verify')
   await ready(calm)
   const c0 = await state(calm); await calm.mouse.move(30, 30); await calm.waitForTimeout(600); const c1 = await state(calm)
   assert.equal(c0.time, c1.time); assert.deepEqual(c0.eyes, c1.eyes)
@@ -142,7 +142,7 @@ try {
 
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 })
   watch(phone)
-  await phone.goto(url + '?verify')
+  await phone.goto(url + '?cuerpo&verify')
   await ready(phone)
   await phone.touchscreen.tap(80, 140)
   await phone.waitForTimeout(800)
@@ -153,7 +153,7 @@ try {
 
   const debug = await browser.newPage({ viewport })
   watch(debug)
-  await debug.goto(url + '?debug&verify')
+  await debug.goto(url + '?cuerpo&debug&verify')
   await ready(debug)
   await debug.getByRole('button', { name: 'Solo ojos' }).click()
   await debug.mouse.move(1000, fy)

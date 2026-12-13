@@ -43,7 +43,7 @@ page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,400))})
 const report={}
 try{
   for(const name of precise?['marble','uniform','ao','shadow','baked']:after?['marble','originalLight','uniform','beauty']:['marble','clay','uniform','light','shadow','bias','ao','flat','baked']){
-    await page.goto('http://127.0.0.1:5184/?verify&case='+name+(name==='beauty'?'&beauty':''))
+    await page.goto('http://127.0.0.1:5184/?cuerpo&verify&case='+name+(name==='beauty'?'&beauty':''))
     await page.waitForFunction(()=>window.deriva?.().settled,null,{timeout:15000})
     const {backend,gpu}=await page.evaluate(()=>window.deriva())
     assert(backend==='WebGPU' && gpu && !gpu.isFallbackAdapter)

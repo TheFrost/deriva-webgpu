@@ -8,7 +8,7 @@ const server = await createServer({ root, cacheDir: resolve('.cache/vite-gpu'), 
 await server.listen()
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--enable-gpu'] })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
-const t0 = Date.now(); await page.goto('http://127.0.0.1:5187/?verify'); await page.waitForFunction(() => window.deriva?.().settled || window.deriva?.().frames > 5)
+const t0 = Date.now(); await page.goto('http://127.0.0.1:5187/?cuerpo&verify'); await page.waitForFunction(() => window.deriva?.().settled || window.deriva?.().frames > 5)
 console.log(root, 'first frame ms', Date.now() - t0, await page.evaluate(async () => {
   const { renderer, scene, camera } = bench; renderer.setAnimationLoop(null); const done = () => renderer.backend.device.queue.onSubmittedWorkDone(), t = []
   for (let i = 0; i < 80; i++) { const a = performance.now(); renderer.render(scene, camera); await done(); if (i > 19) t.push(performance.now() - a) }

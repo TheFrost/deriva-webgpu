@@ -1,12 +1,13 @@
 # David flotando · cuerpo completo
 
 `npm run dev` → `http://127.0.0.1:5193`.
-`?debug` muestra el panel, `?busto` encuadra la cabeza, `?beauty` gira la cámara.
+Por defecto se ve solo el torso. `?cuerpo` muestra el cuerpo completo y la palabra, `?debug` el panel, `?beauty` gira la cámara.
 
 ## Cómo funciona
 - `public/david.glb`: 6 mallas, 34 huesos y un clip de 10 s. La pose flotante es la pose de enlace.
 - `src/float.js` reproduce el clip. `src/gaze.js` suma encima la mirada: pecho 9 %, cuello 23 %, cabeza 46 %; los ojos cubren el resto (máx. 21°).
 - `src/air.js`: sombra en el suelo que cambia con la altura y polvo. `src/stone.js`: mármol y brisa en el paño.
+- La cámara web (`src/viewer.js`) manda sobre el puntero mientras funciona. Mirar a una persona se ajusta en `STARE` y en la última cifra de `CHAIN` (`src/gaze.js`).
 - Con "reducir movimiento" o en táctil no sigue al puntero; con "reducir movimiento" tampoco hay bucle.
 
 ## Dónde ajustar

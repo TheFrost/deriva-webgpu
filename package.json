@@ -8,9 +8,13 @@
     "preview": "vite preview --host 127.0.0.1 --port 4193 --strictPort",
     "export": "bash scripts/export.sh",
     "check": "node scripts/browser.mjs",
+    "check:viewer": "node scripts/viewer.mjs",
     "check:dist": "node scripts/check-dist.mjs"
   },
   "dependencies": {
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "@tensorflow/tfjs-converter": "^4.22.0",
+    "@tensorflow/tfjs-core": "^4.22.0",
     "three": "0.187.0"
   },
   "devDependencies": {

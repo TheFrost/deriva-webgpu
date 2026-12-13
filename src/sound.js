@@ -3,8 +3,9 @@ import { music } from './music.js'
 const FADE = { first: 1.6, on: .5, off: .25 }   // time constants, in seconds
 
 /** Plays the music and keeps the wave in the corner telling the truth: it only swells while there is sound.
- *  Browsers do not let a page play before the visitor clicks or taps, so the first click anywhere starts it. */
-export function sound(button) {
+ *  Browsers do not let a page play before the visitor clicks or taps, so the first click anywhere starts it.
+ *  With `eager` it does not wait, which works in a browser that was told to allow it. */
+export function sound(button, eager) {
   let ctx, master, piece, resting, wanted = false, side = 0
 
   function create() {
@@ -50,6 +51,7 @@ export function sound(button) {
     set(true)
   }
   addEventListener('pointerup', first)
+  if (eager) set(true)
   document.addEventListener('visibilitychange', () => {
     if (!wanted) return
     if (document.hidden) rest()
