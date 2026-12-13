@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import { writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const url = 'http://127.0.0.1:' + (process.argv[2] || 5193) + '/'
+const url = 'http://127.0.0.1:' + (process.argv[2] || 5193) + (process.argv[2] ? '/deriva/' : '/')
 const viewport = { width: 1280, height: 900 }
 const output = process.argv[2] ? 'checks/flotando/preview/' : 'checks/flotando/'
 await mkdir(output, { recursive: true })

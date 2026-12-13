@@ -10,6 +10,8 @@ David en mármol, de cuerpo completo, flotando en un bucle continuo mientras la 
 
 ## Abrir
 
+Publicado en **https://lab.thefrost.xyz/deriva/**. El build usa la base `/deriva/`; en desarrollo la página sigue en `/`.
+
 Requiere Node 24 y Chrome con WebGPU.
 
 ```sh
@@ -50,7 +52,7 @@ Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 | --- | --- |
 | `npm run build` | Valida el modelo, el bucle y la unión del cuello, y genera `dist` |
 | `npm run check` | Con `npm run dev` abierto, prueba la escena en Chrome y guarda capturas y [mediciones](checks/flotando/report.json) |
-| `npm run check:dist` | Prueba la versión compilada en el puerto 4193 y guarda sus [mediciones](checks/flotando/preview/report.json) |
+| `npm run check:dist` | Prueba la versión compilada en `http://127.0.0.1:4193/deriva/` y guarda sus [mediciones](checks/flotando/preview/report.json) |
 | `node scripts/sound.mjs` | Con `npm run dev` abierto, mide volumen, graves y dirección de la música y prueba el botón. Con una ruta `.wav` guarda dos minutos |
 | `node scripts/gpu.mjs` | Mide el tiempo de cuadro |
 

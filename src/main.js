@@ -30,9 +30,9 @@ async function start() {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.setClearColor(0x000000, 0)
-  const download = fetchSculpture('/david.glb')
+  const download = fetchSculpture(import.meta.env.BASE_URL + 'david.glb')
   download.catch(() => {})   // reported by whoever awaits it below
-  const [title] = await Promise.all([word('/deriva-msdf.png'), renderer.init()])
+  const [title] = await Promise.all([word(import.meta.env.BASE_URL + 'deriva-msdf.png'), renderer.init()])
   const scene = new THREE.Scene(), david = new THREE.Group()
   scene.add(title.mesh, david)
   const device = renderer.backend.device

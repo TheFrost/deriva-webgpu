@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/deriva/", "destination": "/" },
+    { "source": "/deriva", "destination": "/" },
+    { "source": "/deriva/:path*", "destination": "/:path*" }
+  ]
+}
