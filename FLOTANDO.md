@@ -26,4 +26,4 @@ Regenerar: `bash scripts/sculpt.sh && npm run export` (unos 8 min). Lee `David_R
 
 ## Límites
 - Sin probar en Safari ni en móviles físicos (solo emulación táctil en Chrome).
-- Con el puntero abajo del todo los ojos se quedan unos 8° cortos: es el tope puesto a cuello y ojos.
+- Con el puntero abajo del todo los ojos se quedan hasta unos 10° cortos: es el tope puesto a cuello y ojos.
