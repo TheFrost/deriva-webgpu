@@ -55,6 +55,7 @@ Los ajustes de pose, bucle, paño y mirada están en [FLOTANDO.md](FLOTANDO.md).
 | `npm run check:dist` | Prueba la versión compilada en `http://127.0.0.1:4193/deriva/` y guarda sus [mediciones](checks/flotando/preview/report.json) |
 | `node scripts/sound.mjs` | Con `npm run dev` abierto, mide volumen, graves y dirección de la música y prueba el botón. Con una ruta `.wav` guarda dos minutos |
 | `node scripts/gpu.mjs` | Mide el tiempo de cuadro |
+| `node scripts/teaser.mjs` | Graba el teaser para redes en 16:9, 4:5 y 9:16, con música y en loop, y lo guarda en `teaser/`. Requiere ffmpeg |
 
 Las pruebas buscan Google Chrome en su ubicación habitual de macOS. Usa la variable `CHROME` para indicar otro ejecutable.
 

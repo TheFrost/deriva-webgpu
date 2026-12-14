@@ -8,6 +8,9 @@ dist-ssr/
 .vite/
 *.tsbuildinfo
 
+# Videos para redes (scripts/teaser.mjs)
+teaser/
+
 # Python (scripts de Blender)
 __pycache__/
 *.py[cod]
